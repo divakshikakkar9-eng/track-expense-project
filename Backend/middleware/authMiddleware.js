@@ -1,0 +1,37 @@
+import jwt from "jsonwebtoken";
+
+// VERIFY USER TOKEN
+const authMiddleware = (req, res, next) => {
+    try {
+        // Get token from request header
+        const authHeader = req.headers.authorization;
+
+        if (!authHeader || !authHeader.startsWith("Bearer ")) {
+            return res.status(401).json({
+                success: false,
+                message: "Access denied. No token provided."
+            });
+        }
+
+        const token = authHeader.split(" ")[1];
+
+        // Verify JWT token
+        const decoded = jwt.verify(
+            token,
+            process.env.JWT_SECRET
+        );
+
+        // Store logged-in user's ID
+        req.userId = decoded.userId;
+
+        next();
+
+    } catch (error) {
+        return res.status(401).json({
+            success: false,
+            message: "Invalid or expired token"
+        });
+    }
+};
+
+export default authMiddleware;
