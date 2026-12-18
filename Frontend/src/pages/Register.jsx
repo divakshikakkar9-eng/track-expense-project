@@ -2,6 +2,10 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import API from "../services/api";
 import { Eye, EyeOff, Wallet } from "lucide-react";
+import PhoneInputModule from "react-phone-input-2";
+import "react-phone-input-2/lib/style.css";
+
+const PhoneInput = PhoneInputModule.default || PhoneInputModule;
 
 function Register() {
     const navigate = useNavigate();
@@ -10,7 +14,7 @@ function Register() {
         name: "",
         username: "",
         email: "",
-        phone: "",
+        phone: "91",
         password: ""
     });
 
@@ -28,10 +32,23 @@ function Register() {
     const handleSubmit = async (e) => {
         e.preventDefault();
         setError("");
+
+        const phoneNumber = "+" + formData.phone;
+
+        if (!/^\+[1-9]\d{7,14}$/.test(phoneNumber)) {
+            setError("Please enter a valid phone number with country code.");
+            return;
+        }
+
         setLoading(true);
 
         try {
-            await API.post("/auth/register", formData);
+            const registrationData = {
+                ...formData,
+                phone: phoneNumber
+            };
+
+            await API.post("/auth/register", registrationData);
 
             alert("Registration successful! Please login.");
             navigate("/login");
@@ -61,7 +78,9 @@ function Register() {
                     width: "100%",
                     maxWidth: "450px",
                     borderRadius: "20px",
-                    background: "#ffffff"
+                    background: "#ffffff",
+                    border: "none",
+                    boxShadow: "0 15px 45px rgba(0,0,0,0.08)"
                 }}
             >
                 <div className="text-center mb-4">
@@ -79,6 +98,7 @@ function Register() {
                     </div>
 
                     <h3 className="fw-bold">Create Account</h3>
+
                     <p className="text-muted">
                         Start managing your expenses today
                     </p>
@@ -91,8 +111,10 @@ function Register() {
                 )}
 
                 <form onSubmit={handleSubmit}>
+
                     <div className="mb-3">
                         <label className="form-label">Full Name</label>
+
                         <input
                             type="text"
                             name="name"
@@ -106,6 +128,7 @@ function Register() {
 
                     <div className="mb-3">
                         <label className="form-label">Username</label>
+
                         <input
                             type="text"
                             name="username"
@@ -123,6 +146,7 @@ function Register() {
 
                     <div className="mb-3">
                         <label className="form-label">Email Address</label>
+
                         <input
                             type="email"
                             name="email"
@@ -136,17 +160,52 @@ function Register() {
 
                     <div className="mb-3">
                         <label className="form-label">Phone Number</label>
-                        <input
-                            type="tel"
-                            name="phone"
-                            className="form-control"
-                            placeholder="e.g. +919876543210"
+
+                        <PhoneInput
+                            country="in"
                             value={formData.phone}
-                            onChange={handleChange}
-                            required
+                            onChange={(value) => {
+                                setFormData({
+                                    ...formData,
+                                    phone: value
+                                });
+                            }}
+                            enableSearch={true}
+                            countryCodeEditable={false}
+                            preferredCountries={[
+                                "in",
+                                "us",
+                                "gb",
+                                "ca",
+                                "au"
+                            ]}
+                            inputProps={{
+                                name: "phone",
+                                required: true
+                            }}
+                            containerStyle={{
+                                width: "100%"
+                            }}
+                            inputStyle={{
+                                width: "100%",
+                                height: "45px",
+                                borderRadius: "7px",
+                                border: "1px solid #dee2e6",
+                                fontSize: "14px",
+                                backgroundColor: "#ffffff"
+                            }}
+                            buttonStyle={{
+                                border: "1px solid #dee2e6",
+                                borderRadius: "7px 0 0 7px",
+                                background: "#ffffff"
+                            }}
+                            dropdownStyle={{
+                                borderRadius: "8px"
+                            }}
                         />
+
                         <small className="text-muted">
-                            Include country code, e.g. +91 for India.
+                            Select your country code and enter your number.
                         </small>
                     </div>
 
@@ -172,7 +231,9 @@ function Register() {
 
                             <button
                                 type="button"
-                                onClick={() => setShowPassword(!showPassword)}
+                                onClick={() =>
+                                    setShowPassword(!showPassword)
+                                }
                                 className="btn position-absolute top-50 end-0 translate-middle-y"
                                 style={{
                                     border: "none",
@@ -195,15 +256,18 @@ function Register() {
                         style={{
                             background: "linear-gradient(90deg, #4f46e5, #818cf8)",
                             padding: "12px",
-                            border: "none"
+                            border: "none",
+                            borderRadius: "8px"
                         }}
                     >
                         {loading ? "Creating Account..." : "Create Account"}
                     </button>
+
                 </form>
 
                 <p className="text-center mt-4 mb-0">
                     Already have an account?{" "}
+
                     <Link
                         to="/login"
                         className="fw-semibold text-decoration-none"
@@ -212,6 +276,7 @@ function Register() {
                         Login
                     </Link>
                 </p>
+
             </div>
         </div>
     );

@@ -1,0 +1,158 @@
+/* Floating AI Button */
+.floating-ai-button {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, #4f46e5, #8b5cf6);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 5px 25px rgba(79, 70, 229, 0.4);
+    z-index: 9999;
+    transition: 0.3s ease;
+}
+
+.floating-ai-button:hover {
+    transform: scale(1.1);
+}
+
+/* Chat Window */
+.floating-ai-window {
+    position: fixed;
+    bottom: 105px;
+    right: 25px;
+    width: 360px;
+    height: 480px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 9999;
+}
+
+/* Header */
+.floating-ai-header {
+    background: linear-gradient(135deg, #252544, #6254a5);
+    color: white;
+    padding: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.floating-ai-header h5 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+.floating-ai-header small {
+    opacity: 0.8;
+}
+
+.floating-ai-header button {
+    background: transparent;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+/* Messages */
+.floating-ai-messages {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #f7f7fc;
+}
+
+.floating-message {
+    max-width: 85%;
+    padding: 11px 14px;
+    border-radius: 13px;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.floating-message.assistant {
+    align-self: flex-start;
+    background: white;
+    color: #333;
+    border: 1px solid #eee;
+}
+
+.floating-message.user {
+    align-self: flex-end;
+    background: #5145a5;
+    color: white;
+}
+
+/* Input */
+.floating-ai-input {
+    display: flex;
+    gap: 8px;
+    padding: 12px;
+    border-top: 1px solid #eee;
+}
+
+.floating-ai-input input {
+    flex: 1;
+    min-width: 0;
+    padding: 11px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    outline: none;
+}
+
+.floating-ai-input button {
+    width: 42px;
+    border: none;
+    border-radius: 10px;
+    background: #5145a5;
+    color: white;
+    cursor: pointer;
+}
+
+/* Close Button */
+.floating-ai-close {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    border: none;
+    background: #252544;
+    color: white;
+    z-index: 10000;
+    cursor: pointer;
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .floating-ai-window {
+        width: calc(100% - 30px);
+        right: 15px;
+        bottom: 95px;
+        height: 70vh;
+    }
+
+    .floating-ai-button,
+    .floating-ai-close {
+        right: 20px;
+        bottom: 20px;
+    }
+}

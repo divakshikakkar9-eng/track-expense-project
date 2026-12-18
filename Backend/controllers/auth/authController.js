@@ -19,6 +19,7 @@ export const registerUser = async (req, res) => {
         const normalizedEmail = email.trim().toLowerCase();
         const normalizedPhone = phone.trim();
 
+        // Username validation
         if (!/^[a-z0-9_]{3,20}$/.test(normalizedUsername)) {
             return res.status(400).json({
                 success: false,
@@ -26,13 +27,15 @@ export const registerUser = async (req, res) => {
             });
         }
 
-        if (!/^\+?[1-9]\d{7,14}$/.test(normalizedPhone)) {
+        // International phone validation (E.164 format)
+        if (!/^\+[1-9]\d{7,14}$/.test(normalizedPhone)) {
             return res.status(400).json({
                 success: false,
-                message: "Enter a valid phone number with country code"
+                message: "Enter a valid phone number with country code, e.g. +919876543210"
             });
         }
 
+        // Password validation
         if (password.length < 6) {
             return res.status(400).json({
                 success: false,
@@ -40,6 +43,7 @@ export const registerUser = async (req, res) => {
             });
         }
 
+        // Check existing user
         const existingUser = await User.findOne({
             $or: [
                 { email: normalizedEmail },
@@ -55,8 +59,10 @@ export const registerUser = async (req, res) => {
             });
         }
 
+        // Hash password
         const hashedPassword = await bcrypt.hash(password, 10);
 
+        // Create user
         const user = await User.create({
             name: normalizedName,
             username: normalizedUsername,
@@ -85,9 +91,11 @@ export const registerUser = async (req, res) => {
             });
         }
 
+        console.error("Registration Error:", error);
+
         return res.status(500).json({
             success: false,
-            message: error.message
+            message: "Registration failed. Please try again."
         });
     }
 };
@@ -136,6 +144,10 @@ export const loginUser = async (req, res) => {
             });
         }
 
+        if (!process.env.JWT_SECRET) {
+            throw new Error("JWT_SECRET is not configured");
+        }
+
         const token = jwt.sign(
             { userId: user._id },
             process.env.JWT_SECRET,
@@ -156,12 +168,16 @@ export const loginUser = async (req, res) => {
         });
 
     } catch (error) {
+        console.error("Login Error:", error);
+
         return res.status(500).json({
             success: false,
-            message: error.message
+            message: "Login failed. Please try again."
         });
     }
 };
+
+
 // 3. RESET PASSWORD
 export const resetPassword = async (req, res) => {
     try {
@@ -213,9 +229,11 @@ export const resetPassword = async (req, res) => {
         });
 
     } catch (error) {
+        console.error("Password Reset Error:", error);
+
         return res.status(500).json({
             success: false,
-            message: error.message
+            message: "Password reset failed. Please try again."
         });
     }
 };

@@ -1,0 +1,114 @@
+.chatbot-container {
+    width: 100%;
+    max-width: 420px;
+    height: 550px;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 8px 35px rgba(0, 0, 0, 0.12);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #eeeeee;
+}
+
+.chatbot-header {
+    background: linear-gradient(135deg, #252544, #484879);
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chatbot-header h3 {
+    margin: 0;
+    font-size: 19px;
+}
+
+.chatbot-header p {
+    margin: 5px 0 0;
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+.chatbot-header span {
+    background: white;
+    color: #484879;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+}
+
+.chatbot-messages {
+    flex: 1;
+    padding: 18px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #f8f8fc;
+}
+
+.chat-message {
+    max-width: 85%;
+    padding: 12px 15px;
+    border-radius: 14px;
+    font-size: 14px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.chat-message.assistant {
+    align-self: flex-start;
+    background: white;
+    color: #333;
+    border: 1px solid #eeeeee;
+}
+
+.chat-message.user {
+    align-self: flex-end;
+    background: #484879;
+    color: white;
+}
+
+.chatbot-input {
+    display: flex;
+    padding: 14px;
+    gap: 10px;
+    border-top: 1px solid #eeeeee;
+    background: white;
+}
+
+.chatbot-input input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #dddddd;
+    border-radius: 10px;
+    outline: none;
+    font-size: 14px;
+}
+
+.chatbot-input input:focus {
+    border-color: #484879;
+}
+
+.chatbot-input button {
+    padding: 0 18px;
+    border: none;
+    border-radius: 10px;
+    background: #484879;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.chatbot-input button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
